@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidades de Papel | Resumo Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a2e;
+            --text-color: #e0e0e0;
+            --primary-color: #16213e;
+            --accent-color: #e94560;
+            --card-bg: #0f3460;
+            --nav-bg: rgba(26, 26, 46, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav h1 {
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .btn-theme {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--accent-color);
+        }
+
+        /* Synopsis */
+        .synopsis-text {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* Characters */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        /* Interactive Feature */
+        .interactive {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 15px;
+            margin: 40px auto;
+        }
+
+        #quote-display {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 20px 0;
+            min-height: 80px;
+        }
+
+        .btn-quote {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>Cidades de Papel</h1>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#resumo">Resumo</a></li>
+                <li><a href="#personagens">Personagens</a></li>
+            </ul>
+            <button class="btn-theme" onclick="toggleTheme()">Dark Mode 🌙</button>
+        </nav>
+    </header>
+
+    <div class="hero" id="inicio">
+        <h2>O Mistério de Margo Roth Spiegelman</h2>
+        <p>"Você irá para as cidades de papel e nunca mais voltará." Embarque na jornada de Quentin para encontrar a garota que mudou sua vida.</p>
+        <button onclick="document.getElementById('resumo').scrollIntoView();">Descubra a História</button>
+    </div>
+
+    <section id="resumo">
+        <h2 class="section-title">O Resumo</h2>
+        <div class="synopsis-text">
+            <p><strong>Cidades de Papel</strong> acompanha a história de Quentin Jacobsen (Q), um adolescente que nutre uma paixão platônica por sua vizinha enigmática e aventureira, Margo Roth Spiegelman. Na infância, eles compartilharam a descoberta de um corpo, mas se afastaram durante a adolescência.</p>
+            <br>
+            <p>Tudo muda quando, a poucas semanas da formatura, Margo invade o quarto de Q no meio da noite, vestida de ninja, e o convoca para um esquema de vingança épico contra seus ex-amigos. Após a noite inesquecível, Q vai para a escola esperando que tudo seja diferente. No entanto, Margo desaparece misteriosamente.</p>
+            <br>
+            <p>Conhecida por deixar pistas quando foge, Margo parece ter deixado um caminho de migalhas de pão exclusivamente para Q. Com a ajuda de seus amigos Ben, Radar e Lacey, Q embarca em uma viagem obsessiva pelos Estados Unidos para encontrar as "cidades de papel" (cidades fictícias criadas por cartógrafos para evitar plágio) onde Margo pode estar escondida. No caminho, Q aprende que a garota real é muito mais complexa do que a deusa perfeita que ele havia idealizado.</p>
+        </div>
+    </section>
+
+    <section id="personagens">
+        <h2 class="section-title">Personagens Principais</h2>
+        <div class="characters-grid">
+            <div class="card">
+                <h3>Quentin "Q" Jacobsen</h3>
+                <p>O protagonista leal e rotineiro. Ele passa por uma grande jornada de autodescoberta ao desconstruir a imagem perfeita que tinha de Margo.</p>
+            </div>
+            <div class="card">
+                <h3>Margo Roth Spiegelman</h3>
+                <p>Misteriosa, rebelde e amante de mistérios. Ela sente que todos ao seu redor são de "papel" e foge para encontrar algo real.</p>
+            </div>
+            <div class="card">
+                <h3>Ben Starling</h3>
+                <p>Um dos melhores amigos de Q. Engraçado, um pouco desesperado por atenção, mas intensamente leal durante a viagem.</p>
+            </div>
+            <div class="card">
+                <h3>Marcus "Radar" Lincoln</h3>
+                <p>O cérebro do grupo. Especialista no "Omnicionário" (uma paródia da Wikipédia) e dono de um raciocínio lógico essencial para desvendar as pistas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="interactive">
+            <h2>Gerador de Citações da Margo</h2>
+            <p>Clique no botão para descobrir os pensamentos profundos do livro.</p>
+            <div id="quote-display">"Uma cidade de papel para uma garota de papel."</div>
+            <button class="btn-quote" onclick="generateQuote()">Gerar Nova Citação</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>Desenvolvido para estudo literário | Cidades de Papel - John Green</p>
+    </footer>
+
+    <script>
+        // Função 1: Toggle Dark Mode
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.querySelector('.btn-theme');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeBtn.textContent = 'Light Mode ☀️';
+            } else {
+                themeBtn.textContent = 'Dark Mode 🌙';
+            }
+        }
+
+        // Função 2: Gerador de Citações
+        const quotes = [
+            "É tão difícil para qualquer um nos mostrar como somos de verdade, e é tão difícil para nós mostrarmos aos outros como nos sentimos.",
+            "Que coisa traiçoeira é acreditar que uma pessoa é mais do que uma pessoa.",
+            "As pessoas amam a ideia de uma pessoa de papel.",
+            "A cidade era de papel, mas as memórias não eram.",
+            "O para sempre é composto de agoras.",
+            "Você passará sua vida inteira no labirinto, pensando em como você escapará dele um dia, e quão incrível será."
+        ];
+
+        function generateQuote() {
+            const quoteDisplay = document.getElementById('quote-display');
+            // Animação simples de fade
+            quoteDisplay.style.opacity = 0;
+            
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * quotes.length);
+                quoteDisplay.textContent = `"${quotes[randomIndex]}"`;
+                quoteDisplay.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
